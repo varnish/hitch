@@ -2167,9 +2167,6 @@ write_proxy_v2(proxystate *ps, const struct sockaddr *local)
 			len += i;
 		}
 	}
-	if (CONFIG->PROXY_CLIENT_CERT)
-		len += proxy_tlv_cert(ps, base + len, maxlen - len);
-
 	if (CONFIG->PROXY_TLV) {
 		X509 *crt;
 		ssize_t sz = 0;
@@ -2215,6 +2212,10 @@ write_proxy_v2(proxystate *ps, const struct sockaddr *local)
 		tlvp[1] = (sz >> 8) & 0xff;
 		tlvp[2] = sz & 0xff;
 	}
+
+	/* Last, as the only variable-size TLV that can fill the slot. */
+	if (CONFIG->PROXY_CLIENT_CERT)
+		len += proxy_tlv_cert(ps, base + len, maxlen - len);
 
 	p->len = htons(len - 16);
 	ringbuffer_write_append(&ps->ring_ssl2clear, len);
