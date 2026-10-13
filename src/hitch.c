@@ -2049,19 +2049,16 @@ proxy_tlv_cert(struct proxystate *ps, char *dst, ssize_t dstlen)
 {
 	X509 *crt;
 	BIO *bio;
-	struct buf_mem_st bm[1];
+	char *pem;
+	long pemlen;
+	int i;
 
 	crt = SSL_get_peer_certificate(ps->ssl);
 	if (crt == NULL)
 		return (0);
 
-	memset(bm, 0, sizeof(*bm));
-	/* set aside the first three bytes for PROXY tlv type and size */
-	bm->data = dst + 3;
-	bm->max = dstlen - 3;
 	bio = BIO_new(BIO_s_mem());
 	AN(bio);		/* this should only fail if OOM */
-	BIO_set_mem_buf(bio, bm, BIO_NOCLOSE);
 
 	if (PEM_write_bio_X509_AUX(bio, crt) == 0) {
 		BIO_free(bio);
@@ -2071,16 +2068,16 @@ proxy_tlv_cert(struct proxystate *ps, char *dst, ssize_t dstlen)
 		return (0);
 	}
 	X509_free(crt);
-	AN(BIO_free(bio));
 
 	/* Type flag. Types 0xe0-0xef are available for custom
 	 * application-specific use. */
-	dst[0] = 0xe0;
-
-	dst[1] = (bm->length >> 8) & 0xff;
-	dst[2] = bm->length & 0xff;
-
-	return (bm->length + 3);
+	pemlen = BIO_get_mem_data(bio, &pem);
+	i = proxy_tlv_append(dst, dstlen, 0xe0, pem, pemlen);
+	AN(BIO_free(bio));
+	if (i == 0)
+		ERRPROXY(ps, "proxy-client-cert: certificate too large"
+		    " (%ld bytes), omitted from PROXY header\n", pemlen);
+	return (i);
 }
 
 static void
