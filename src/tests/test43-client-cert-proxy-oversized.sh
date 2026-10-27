@@ -4,6 +4,13 @@
 
 . hitch_test.sh
 
+# The TLS 1.3 session tickets embed the client certificate, and an
+# OpenSSL 1.x s_client rejects tickets this large.
+if openssl version | grep -q '^OpenSSL 1\.'
+then
+	skip "OpenSSL 1.x client cannot handle the session tickets"
+fi
+
 BACKENDPORT=$(expr $LISTENPORT + 1600)
 
 # A client certificate whose PEM encoding exceeds the ring buffer slot.
