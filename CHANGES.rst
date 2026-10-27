@@ -4,6 +4,20 @@ List of changes
 This file contains the running log of changes applied to each released hitch
 version.
 
+hitch-1.8.1 (unreleased)
+------------------------
+
+* Improved handling of the client certificate in the PROXYv2 header
+  (``proxy-client-cert``). A client certificate that does not fit in
+  the header is now omitted, and an error is logged.
+* Fixed a bug where connections handled by an older generation of
+  worker processes could be shut down on reload.
+* ENGINE support is now optional, and Hitch builds against OpenSSL
+  versions without it, such as the one in RHEL 10.
+* Fixes build for newer OpenSSL versions.
+* Hitch can now be built on OpenBSD.
+
+
 hitch-1.8.0 (2023-08-09)
 ------------------------
 
