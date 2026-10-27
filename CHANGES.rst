@@ -14,7 +14,7 @@ hitch-1.8.1 (unreleased)
   worker processes could be shut down on reload.
 * ENGINE support is now optional, and Hitch builds against OpenSSL
   versions without it, such as the one in RHEL 10.
-* Fixes build for newer OpenSSL versions.
+* Fixes build for newer OpenSSL, GCC and Clang versions.
 * Hitch can now be built on OpenBSD.
 
 
