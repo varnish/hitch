@@ -4,7 +4,7 @@ List of changes
 This file contains the running log of changes applied to each released hitch
 version.
 
-hitch-1.8.1 (unreleased)
+hitch-1.8.1 (2026-12-01)
 ------------------------
 
 * Improved handling of the client certificate in the PROXYv2 header
