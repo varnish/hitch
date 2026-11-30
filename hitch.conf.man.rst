@@ -287,6 +287,14 @@ match will always take precedence at SNI lookup.
 This option is also available in a frontend declaration, to make a
 certificate only available for a specific listen endpoint.
 
+Relative paths are resolved against the current working directory of
+the Hitch process, not against the location of the configuration file.
+When running with ``daemon = on``, Hitch changes its working directory
+to ``/`` after startup, so relative paths that worked at startup will
+fail on the next configuration reload. Using absolute paths is
+recommended. The same applies to ``pem-dir``, ``private-key`` and
+``ocsp-resp-file``.
+
 private-key = <string>
 ----------------------
 

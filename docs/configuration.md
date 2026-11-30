@@ -53,6 +53,11 @@ clients that do not send SNI. Only one ``pem-dir`` can be configured; if
 it is specified more than once, the last one is used. It can be combined
 with any number of ``pem-file`` entries.
 
+Use absolute paths. Relative paths are resolved against Hitch's current
+working directory, not the directory of the configuration file, and with
+`daemon = on` Hitch switches to `/` after startup, so relative paths break
+on the next configuration reload.
+
 ## Run environment
 
 If you're handling a large number of connections, you'll probably want to raise
