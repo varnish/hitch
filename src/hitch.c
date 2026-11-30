@@ -1255,8 +1255,8 @@ static int
 load_cert_ctx(sslctx *so)
 {
 	X509 *x509;
-	X509_NAME *x509_name;
-	X509_NAME_ENTRY *x509_entry;
+	const X509_NAME *x509_name;
+	const X509_NAME_ENTRY *x509_entry;
 	BIO *f;
 	STACK_OF(GENERAL_NAME) *names = NULL;
 	GENERAL_NAME *name;
