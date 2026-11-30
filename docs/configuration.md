@@ -41,6 +41,18 @@ lines like so:
     pem-file = "/etc/tls/first-combined.pem"
     pem-file = "/etc/tls/second-combined.pem"
 
+To load all certificates from a directory instead, use ``pem-dir``,
+optionally combined with ``pem-dir-glob`` to filter on file names:
+
+    pem-dir = "/etc/tls/certs"
+    pem-dir-glob = "*.pem"
+
+Files are loaded in lexicographic order. Unless a ``pem-file`` is also
+specified, the first file loaded is used as the default certificate for
+clients that do not send SNI. Only one ``pem-dir`` can be configured; if
+it is specified more than once, the last one is used. It can be combined
+with any number of ``pem-file`` entries.
+
 ## Run environment
 
 If you're handling a large number of connections, you'll probably want to raise
